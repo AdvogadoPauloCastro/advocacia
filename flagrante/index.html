@@ -33,11 +33,10 @@
     .escuro{background:var(--azul);color:#fff}
     .escuro p{color:#d3dae3}
     .hero{padding-top:76px;padding-bottom:78px;background:linear-gradient(120deg,var(--azul),var(--azul2))}
-    .hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(250px,.65fr);align-items:center;gap:48px}
+    .hero-grid{max-width:900px}
     .eyebrow{display:inline-block;color:var(--dourado);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:13px;margin-bottom:16px}
     .hero h1{max-width:720px;margin-bottom:20px}
     .hero p{max-width:650px;font-size:19px}
-    .hero-photo{width:100%;max-width:340px;justify-self:end;aspect-ratio:4/5;object-fit:cover;object-position:center 25%;border:3px solid var(--dourado);border-radius:5px;box-shadow:0 16px 38px #0005}
     .acoes{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
     .nota{font-size:14px;margin-top:18px;color:#c5ced8!important}
     .grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:18px}
@@ -46,8 +45,8 @@
     .bloco ul,ol{padding-left:21px}
     li{padding-left:3px;margin:7px 0}
     .duas-colunas{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:start}
-    .perfil{display:grid;grid-template-columns:210px 1fr;gap:30px;align-items:start}
-    .perfil img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 25%;border-radius:4px;border:2px solid var(--dourado)}
+    .perfil{display:grid;grid-template-columns:150px minmax(0,1fr);gap:26px;align-items:start}
+    .perfil img{display:block;width:150px;height:185px;object-fit:cover;object-position:center 24%;border-radius:4px;border:2px solid var(--dourado)}
     .credenciais{margin-top:16px;padding-left:20px}
     .credenciais li{margin:9px 0}
     .destaque{border-left:3px solid var(--dourado);padding:14px 18px;background:#fff;margin-top:20px}
@@ -60,8 +59,36 @@
     footer p{color:#c4cbd2}
     .barra{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:flex-end;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));pointer-events:none}
     .barra a{pointer-events:auto;box-shadow:0 4px 18px #0005}
-    @media(max-width:760px){.hero-grid{grid-template-columns:1fr;gap:30px}.hero-photo{justify-self:start;max-width:240px;aspect-ratio:1/1;object-position:center 25%}.duas-colunas{grid-template-columns:1fr;gap:25px}.perfil{grid-template-columns:130px 1fr;gap:18px}section{padding:54px 22px}.barra{background:var(--azul)}.barra .btn{flex:1;padding:12px 10px}.logo{font-size:18px}}
-    @media(max-width:420px){.perfil{grid-template-columns:1fr}.perfil img{max-width:190px}.hero h1{font-size:37px}.acoes .btn{width:100%}}
+    @media(max-width:760px){
+      body{font-size:16px;line-height:1.58}
+      section{padding:42px 18px}
+      .hero{padding-top:48px;padding-bottom:50px}
+      .hero-grid{max-width:100%}
+      .hero h1{font-size:clamp(31px,8vw,40px);line-height:1.16;margin-bottom:15px}
+      .hero p{font-size:17px}
+      .duas-colunas{grid-template-columns:1fr;gap:22px}
+      .perfil{grid-template-columns:105px minmax(0,1fr);gap:16px}
+      .perfil img{width:105px;height:132px}
+      .barra{background:var(--azul);gap:8px}
+      .barra .btn{flex:1;padding:11px 8px;font-size:15px}
+      .logo{font-size:17px}
+      header{padding:10px 16px}
+      header .btn{padding:9px 13px;font-size:14px}
+      .acoes{gap:9px;margin-top:21px}
+      .acoes .btn{padding:12px 14px}
+      .bloco{padding:20px}
+    }
+    @media(max-width:390px){
+      .perfil{grid-template-columns:1fr}
+      .perfil img{width:104px;height:130px;margin:0 auto 4px}
+      .perfil h3{font-size:24px!important}
+      h2{font-size:27px}
+      section{padding:36px 16px}
+      .hero{padding-top:42px;padding-bottom:44px}
+      .hero h1{font-size:32px}
+      .grade{grid-template-columns:1fr}
+      .acoes .btn{width:100%}
+    }
   </style>
 </head>
 <body>
@@ -85,7 +112,6 @@
         </div>
         <p class="nota">O atendimento depende da confirmação de disponibilidade e das informações iniciais do caso. Não há garantia de resultado.</p>
       </div>
-      <img class="hero-photo" src="paulo-castro-retrato.png" alt="Retrato profissional de Paulo Castro, advogado" width="680" height="850">
     </div>
   </section>
 
@@ -151,7 +177,7 @@
     <div class="w">
       <h2>Formação e experiência profissional</h2>
       <div class="perfil">
-        <img src="paulo-castro-retrato.png" alt="Paulo Castro, advogado" width="680" height="850" loading="lazy">
+        <img src="paulo-castro-retrato.png" alt="Retrato profissional de Paulo Castro, advogado" width="680" height="850" loading="lazy">
         <div>
           <h3 style="font-size:27px">Paulo Castro</h3>
           <p>Advogado com atuação em Direito Penal e Processo Penal, reunindo formação jurídica e conhecimentos técnico-periciais relevantes para a análise de questões que envolvem prova e investigação.</p>
